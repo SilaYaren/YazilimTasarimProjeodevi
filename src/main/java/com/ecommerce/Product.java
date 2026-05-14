@@ -1,17 +1,15 @@
 package com.ecommerce;
 
-public class Product {
+public abstract class Product {
     private String name;
     private double price;
-    private String type; // "ELECTRONIC", "CLOTHING", "FOOD"
 
-    public Product(String name, double price, String type) {
+    public Product(String name, double price) {
         this.name = name;
         this.price = price;
-        this.type = type;
     }
 
     public String getName() { return name; }
     public double getPrice() { return price; }
-    public String getType() { return type; }
+    public abstract String getType();
 }

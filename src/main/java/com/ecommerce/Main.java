@@ -2,9 +2,9 @@ package com.ecommerce;
 
 public class Main {
     public static void main(String[] args) {
-        // Kötü Tasarım: Nesne yaratımı doğrudan Main içinde ve esnek değil
-        Product p1 = new Product("Laptop", 15000, "ELECTRONIC");
-        Product p2 = new Product("T-Shirt", 300, "CLOTHING");
+        // İyileştirme (Faz 1): Nesne yaratımı Factory'e devredildi.
+        Product p1 = ProductFactory.createProduct("ELECTRONIC", "Laptop", 15000);
+        Product p2 = ProductFactory.createProduct("CLOTHING", "T-Shirt", 300);
         
         Cart cart = new Cart();
         cart.addProduct(p1);
