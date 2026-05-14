@@ -1,8 +1,9 @@
 package com.ecommerce.facade;
 
+import com.ecommerce.strategy.PaymentStrategy;
+
 public class PaymentService {
-    public void processPayment(String method, double amount) {
-        // İleride Strategy Pattern uygulanacak (Faz 3)
-        System.out.println(method + " yöntemi ile " + amount + " TL ödeme alındı.");
+    public void processPayment(PaymentStrategy strategy, double amount) {
+        strategy.pay(amount);
     }
 }

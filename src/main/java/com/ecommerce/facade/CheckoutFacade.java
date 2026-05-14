@@ -1,24 +1,26 @@
 package com.ecommerce.facade;
 
 import com.ecommerce.CartComponent;
+import com.ecommerce.strategy.PaymentStrategy;
+import com.ecommerce.observer.OrderSubject;
 
 public class CheckoutFacade {
     private InventoryService inventoryService;
     private PaymentService paymentService;
-    private NotificationService notificationService;
+    private OrderSubject orderSubject;
     
-    public CheckoutFacade() {
+    public CheckoutFacade(OrderSubject orderSubject) {
         this.inventoryService = new InventoryService();
         this.paymentService = new PaymentService();
-        this.notificationService = new NotificationService();
+        this.orderSubject = orderSubject;
     }
     
-    public void checkout(CartComponent cart, String paymentMethod) {
+    public void checkout(CartComponent cart, PaymentStrategy paymentStrategy) {
         System.out.println("--- Checkout Süreci Başlıyor ---");
         if (inventoryService.checkInventory(cart)) {
             double total = cart.calculateTotal();
-            paymentService.processPayment(paymentMethod, total);
-            notificationService.sendNotification("Siparişiniz başarıyla alındı.");
+            paymentService.processPayment(paymentStrategy, total);
+            orderSubject.notifyObservers("Siparişiniz başarıyla alındı. Tutar: " + total + " TL");
         } else {
             System.out.println("Sipariş iptal edildi: Stok yetersiz.");
         }
