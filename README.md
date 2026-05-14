@@ -12,13 +12,69 @@ Bu proje, bir e-ticaret sepeti sisteminin zaman içinde tasarım örüntüleri (
 - **Faz 3 (Behavioral) - Strategy:** Ödeme yöntemlerini (Kredi Kartı, PayPal) `if-else` kullanmadan esnekçe ekleyebilmek için `PaymentStrategy` arayüzü uygulandı. OCP (Açık-Kapalı Prensibi) sağlandı.
 - **Faz 3 (Behavioral) - Observer:** Sipariş onaylandıktan sonra farklı kanallara (SMS, E-posta) bildirim gönderebilmek için `OrderSubject` ve `OrderObserver` yapısı kuruldu. OCP ve Loose Coupling (gevşek bağ) sağlandı.
 
-## Mimari Diyagram (Sözel)
-- `Main` --> `CheckoutFacade`, `CartDecorator`, `ProductFactory`
-- `ProductFactory` --> `Product` (Electronic, Clothing, Food)
-- `CartDecorator` --> `CartComponent` <-- `Cart`
-- `CheckoutFacade` --> `InventoryService`, `PaymentService`, `OrderSubject`
-- `PaymentService` --> `PaymentStrategy` (CreditCard, PayPal)
-- `OrderSubject` --> `OrderObserver` (Email, SMS)
+## Mimari Diyagram (Görsel)
+Aşağıdaki UML diyagramı, son faz (Faz 3) itibarıyla sistemdeki bileşenleri ve aralarındaki ilişkiyi göstermektedir:
+
+```mermaid
+classDiagram
+    class Main
+    
+    %% Creational
+    class ProductFactory {
+        +createProduct(type, name, price) Product
+    }
+    class Product {
+        <<abstract>>
+    }
+    
+    %% Structural (Decorator)
+    class CartComponent {
+        <<interface>>
+        +calculateTotal() double
+    }
+    class Cart
+    class CartDecorator {
+        <<abstract>>
+    }
+    
+    %% Structural (Facade)
+    class CheckoutFacade {
+        +checkout(cart, paymentStrategy)
+    }
+    class InventoryService
+    class PaymentService
+    
+    %% Behavioral (Strategy)
+    class PaymentStrategy {
+        <<interface>>
+        +pay(amount)
+    }
+    
+    %% Behavioral (Observer)
+    class OrderSubject {
+        +attach(observer)
+        +notifyObservers(message)
+    }
+    class OrderObserver {
+        <<interface>>
+        +update(message)
+    }
+
+    Main ..> ProductFactory
+    ProductFactory ..> Product
+    Main ..> CheckoutFacade
+    
+    CartComponent <|.. Cart
+    CartComponent <|.. CartDecorator
+    CartDecorator o-- CartComponent
+    
+    CheckoutFacade *-- InventoryService
+    CheckoutFacade *-- PaymentService
+    CheckoutFacade *-- OrderSubject
+    
+    PaymentService ..> PaymentStrategy
+    OrderSubject o-- OrderObserver
+```
 
 ## GitHub & CI
 Proje branchleri şu şekildedir:
